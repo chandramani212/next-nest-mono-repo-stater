@@ -1,0 +1,9 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "dev": {
+      "env": ["$TURBO_EXTENDS$", "API_URL"]
+    }
+  }
+}

@@ -8,7 +8,9 @@ pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `src/app/page.tsx`. The page auto-updates as you edit the file.
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+
+The home page loads its links from the NestJS API (`GET /links`) on every request, server-side. Set `API_URL` (default `http://localhost:3001`) to point at a different API; see [`.env.example`](./.env.example). If the API is unreachable, the page still renders and shows a notice instead of the links.
 
 To create [API routes](https://nextjs.org/docs/app/building-your-application/routing/router-handlers) add an `api/` directory to the `app/` directory with a `route.ts` file. For individual endpoints, create a subfolder in the `api` directory, like `api/hello/route.ts` would map to [http://localhost:3000/api/hello](http://localhost:3000/api/hello).
 
