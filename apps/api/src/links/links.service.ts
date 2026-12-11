@@ -53,9 +53,10 @@ export class LinksService {
 
   remove(id: number): Link {
     const index = this._links.findIndex((l) => l.id === id);
-    if (index === -1) {
+    const [removed] = index === -1 ? [] : this._links.splice(index, 1);
+    if (!removed) {
       throw new NotFoundException(`Link with id #${id} not found`);
     }
-    return this._links.splice(index, 1)[0];
+    return removed;
   }
 }
