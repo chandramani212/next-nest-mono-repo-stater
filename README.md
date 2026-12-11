@@ -6,14 +6,14 @@ A sample starter project using **NestJS** (API) and **Next.js** (web app) in a *
 
 | Layer | Tech |
 |-------|------|
-| **API** | NestJS 11, Express |
+| **API** | NestJS 12, Express |
 | **Web** | Next.js 16, React 19, Tailwind CSS 4 |
 | **Monorepo** | Turborepo, pnpm workspaces |
 | **Shared** | TypeScript, ESLint, shared UI & API packages |
 
 ## Requirements
 
-- **Node.js** ≥ 18  
+- **Node.js** ≥ 24.15 (see `.nvmrc`; enforced by `engine-strict`)  
 - **pnpm** 9.x (recommended; use `corepack enable` then `corepack prepare pnpm@9.0.0 --activate`)
 
 ## Project Structure

@@ -24,6 +24,11 @@ describe('LinksService', () => {
       expect(links).toBeInstanceOf(Array);
       expect(links.length).toBe(3);
     });
+
+    it('should return a copy that cannot mutate internal state', () => {
+      service.findAll().pop();
+      expect(service.findAll().length).toBe(3);
+    });
   });
 
   describe('findOne', () => {

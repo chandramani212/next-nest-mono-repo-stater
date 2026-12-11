@@ -18,19 +18,17 @@ export class HttpExceptionFilter implements ExceptionFilter {
     const request = ctx.getRequest<Request>();
 
     const status =
-      exception instanceof HttpException
-        ? exception.getStatus()
-        : HttpStatus.INTERNAL_SERVER_ERROR;
+      exception instanceof HttpException ? exception.getStatus() : HttpStatus.INTERNAL_SERVER_ERROR;
 
     const message =
-      exception instanceof HttpException
-        ? exception.getResponse()
-        : 'Internal server error';
+      exception instanceof HttpException ? exception.getResponse() : 'Internal server error';
 
-    this.logger.error(
-      `${request.method} ${request.url} ${status}`,
-      exception instanceof Error ? exception.stack : undefined,
-    );
+    const summary = `${request.method} ${request.url} ${status}`;
+    if (status >= 500) {
+      this.logger.error(summary, exception instanceof Error ? exception.stack : undefined);
+    } else {
+      this.logger.warn(summary);
+    }
 
     response.status(status).json({
       statusCode: status,

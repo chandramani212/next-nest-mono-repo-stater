@@ -34,7 +34,7 @@ export class LinksService {
   }
 
   findAll(): Link[] {
-    return this._links;
+    return [...this._links];
   }
 
   findOne(id: number): Link {
