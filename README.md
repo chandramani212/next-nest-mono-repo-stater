@@ -51,6 +51,8 @@ pnpm dev
 - **Web**: Next.js at **http://localhost:3000**  
 - **API**: NestJS with watch mode at **http://localhost:3001**
 
+The web home page fetches its links from the API, so run both (or set `API_URL` for the web app).
+
 ### Run individual apps
 
 ```bash
