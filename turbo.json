@@ -15,6 +15,7 @@
     },
     "dev": {
       "dependsOn": ["^build"],
+      "env": ["NODE_ENV", "PORT", "CORS_ORIGINS", "SWAGGER_ENABLED", "THROTTLE_*"],
       "cache": false,
       "persistent": true
     },
